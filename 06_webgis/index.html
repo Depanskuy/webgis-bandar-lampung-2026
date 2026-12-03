@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WebGIS interaktif pemantauan dan analisis kecelakaan lalu lintas Kota Bandar Lampung 2026.">
+  <link rel="icon" href="data:,">
+  <title>WebGIS Laka Bandar Lampung 2026</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/neo-brutalist.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Panel kontrol WebGIS">
+      <div class="sidebar-head">
+        <div class="brand">
+          <svg class="brand-mark" aria-hidden="true" role="img" focusable="false"><rect width="42" height="42" fill="#0a0a0a"/><text x="50%" y="50%" dominant-baseline="middle" fill="#ffd400" font-family="system-ui, sans-serif" font-weight="900" font-size="18" text-anchor="middle">WEB</text></svg>
+          <div class="brand-text">
+            <strong>WebGIS Laka</strong>
+            <span>Bandar Lampung 2026</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="collapseSidebar" type="button" aria-label="Tutup panel" title="Tutup panel">&lsaquo;</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Filter Data</h2>
+            <button class="text-btn" id="resetFilter" type="button">Reset</button>
+          </div>
+
+          <label class="field">
+            <span>Kecamatan</span>
+            <select id="filterKecamatan"></select>
+          </label>
+
+          <fieldset class="field">
+            <legend>Tingkat Keparahan</legend>
+            <div class="check-list" id="filterKeparahan"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Jenis Kecelakaan</legend>
+            <div class="check-list" id="filterJenis"></div>
+          </fieldset>
+
+          <label class="field">
+            <span>Pencarian</span>
+            <div class="search-wrap">
+              <input id="searchInput" type="search" placeholder="Cari jalan, kronologi, kendaraan..." autocomplete="off">
+              <span class="search-icon" aria-hidden="true">&#9906;</span>
+            </div>
+          </label>
+        </section>
+
+        <section class="panel stats-panel">
+          <h2>Ringkasan Statistik</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="statTotal">0</span>
+              <small>Total Kejadian</small>
+            </div>
+            <div class="stat-card danger">
+              <span id="statMd">0</span>
+              <small>Meninggal Dunia</small>
+            </div>
+            <div class="stat-card warning">
+              <span id="statLuka">0</span>
+              <small>Luka-luka</small>
+            </div>
+          </div>
+          <p class="stat-note">
+            Catatan 2026: data dihimpun dari pemberitaan media dan media sosial, bukan BAP resmi.
+            Tren koridor didominasi roda dua, pengendara tanpa helm SNI, serta kendaraan berat
+            dengan dugaan rem blong. Titik dari media sosial ditandai badge <em>Sosmed</em>.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2>Basemap</h2>
+          <div class="basemap-list" id="basemapList">
+            <label class="radio-row">
+              <input type="radio" name="basemap" value="osm" checked>
+              <span>OpenStreetMap</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="basemap" value="positron">
+              <span>Terang (CartoDB Positron / Light Gray)</span>
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="basemap" value="dark">
+              <span>Gelap (CartoDB Dark Matter / Dark Gray)</span>
+            </label>
+          </div>
+          <p class="basemap-note">CartoDB memerlukan API key; tanpa key dipakai Esri Gray Canvas yang setara.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Layer Peta</h2>
+          <label class="switch-row">
+            <input type="checkbox" id="toggleHeat">
+            <span>Peta Panas (Blackspot)</span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="toggleBoundary">
+            <span>Batas Kecamatan</span>
+          </label>
+          <label class="switch-row">
+            <input type="checkbox" id="toggleViral">
+            <span>Konten Viral / Risiko</span>
+          </label>
+        </section>
+
+        <section class="panel report-panel">
+          <h2>Laporkan Kejadian</h2>
+          <p class="report-note">Kirim foto, waktu, dan titik lokasi ke admin. Laporan akan diverifikasi sebelum ditambahkan ke peta.</p>
+          <button class="report-cta" id="openReportSidebar" type="button">Hubungi Admin</button>
+        </section>
+
+        <div class="source-note">
+          <strong>Sumber:</strong> QGIS proyek Kecelakaan Lalu Lintas Kota Bandar Lampung 2026,
+          pemberitaan media lokal, dan media sosial. Koordinat titik bersifat estimasi
+          (&plusmn;50&ndash;150 m). Verifikasi lapangan diperlukan sebelum publikasi resmi.
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <main class="map-shell">
+      <div id="map" role="application" aria-label="Peta interaktif kecelakaan lalu lintas"></div>
+
+      <button class="floating-btn" id="openSidebar" type="button" aria-label="Buka panel" title="Buka panel">&#9776;</button>
+
+      <div class="map-topbar">
+        <div>
+          <strong>Peta Pemantauan &amp; Analisis Kecelakaan Lalu Lintas</strong>
+          <span>Kota Bandar Lampung &middot; 2026</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="engine-badge" id="dataEngineBadge">Memuat data...</span>
+          <button class="topbar-btn report" id="openReportTopbar" type="button">Laporkan</button>
+          <button class="topbar-btn" id="refreshData" type="button" title="Ambil data terbaru dari server">Muat Ulang Data</button>
+          <a class="topbar-btn secondary" href="dashboard.html">Dashboard</a>
+          <span class="result-pill" id="resultCount">0 titik</span>
+        </div>
+      </div>
+
+      <div class="legend" id="legend" aria-label="Legenda keparahan">
+        <h3>Keparahan</h3>
+        <div><i class="dot md"></i>Meninggal Dunia</div>
+        <div><i class="dot lb"></i>Luka Berat</div>
+        <div><i class="dot lr"></i>Luka Ringan</div>
+        <div><i class="dot km"></i>Kerugian Materi</div>
+      </div>
+
+      <div class="loading" id="loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Memuat data WebGIS...</span>
+      </div>
+    </main>
+  </div>
+
+  <div class="report-overlay hidden" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle" aria-hidden="true">
+    <div class="report-card report-card-wide">
+      <div class="report-head">
+        <div>
+          <span class="report-kicker">LAPORAN WARGA</span>
+          <h2 id="reportTitle">Form Laporan Kejadian</h2>
+        </div>
+        <button class="report-close" id="closeReportModal" type="button" aria-label="Tutup laporan">&times;</button>
+      </div>
+
+      <p class="report-lead">
+        Isi data kejadian selengkap mungkin, lalu kirim ke admin melalui WhatsApp, Instagram,
+        atau email. Laporan tidak langsung tampil di peta; admin akan memverifikasi dan
+        menambahkannya secara manual.
+      </p>
+
+      <form id="publicReportForm" class="report-form" novalidate>
+        <div class="report-map-block">
+          <div id="reportMap" class="report-map" role="application" aria-label="Peta pemilihan lokasi laporan"></div>
+          <div class="report-coord-row">
+            <label>Latitude
+              <input type="number" id="reportLat" step="0.000001" readonly>
+            </label>
+            <label>Longitude
+              <input type="number" id="reportLng" step="0.000001" readonly>
+            </label>
+            <button class="topbar-btn secondary" id="useMyLocation" type="button">Gunakan Lokasi Saya</button>
+          </div>
+          <p class="report-hint">Klik peta untuk menandai titik kejadian, atau gunakan lokasi perangkat.</p>
+        </div>
+
+        <div class="report-form-grid">
+          <label>Tanggal
+            <input type="date" id="reportTanggal" required>
+          </label>
+          <label>Waktu (WIB)
+            <input type="text" id="reportWaktu" placeholder="cth: 08:12">
+          </label>
+
+          <label class="span-2">Lokasi Jalan
+            <input type="text" id="reportLokasi" placeholder="cth: Jl. Pramuka (depan Sekolah Baitul Jannah)" required>
+          </label>
+
+          <label>Kecamatan
+            <select id="reportKecamatan" required></select>
+          </label>
+          <label>Kelurahan
+            <input type="text" id="reportKelurahan" placeholder="cth: Langkapura">
+          </label>
+
+          <label>Ruas Jalan
+            <input type="text" id="reportRuas" placeholder="cth: Jl. Pramuka">
+          </label>
+          <label>Titik Patokan
+            <input type="text" id="reportTitikPatokan" placeholder="cth: depan Sekolah Baitul Jannah">
+          </label>
+
+          <label>Jenis Kecelakaan
+            <select id="reportJenis">
+              <option value="Laka Roda Dua">Laka Roda Dua</option>
+              <option value="Laka Tunggal">Laka Tunggal</option>
+              <option value="Tabrakan Beruntun">Tabrakan Beruntun</option>
+              <option value="Insiden Kendaraan/Terbakar">Insiden Kendaraan/Terbakar</option>
+              <option value="Laka Perlintasan Rel">Laka Perlintasan Rel</option>
+              <option value="Insiden Kendaraan">Insiden Kendaraan</option>
+            </select>
+          </label>
+          <label>Keparahan
+            <select id="reportKeparahan">
+              <option value="Meninggal Dunia">Meninggal Dunia</option>
+              <option value="Luka Berat">Luka Berat</option>
+              <option value="Luka Ringan" selected>Luka Ringan</option>
+              <option value="Kerugian Materi">Kerugian Materi</option>
+            </select>
+          </label>
+
+          <label>Korban Meninggal
+            <input type="number" min="0" id="reportMd" value="0">
+          </label>
+          <label>Total Korban Luka
+            <input type="number" id="reportLukaTotal" value="0" readonly>
+          </label>
+
+          <label>Luka Berat
+            <input type="number" min="0" id="reportLukaBerat" value="0">
+          </label>
+          <label>Luka Ringan
+            <input type="number" min="0" id="reportLukaRingan" value="0">
+          </label>
+
+          <label class="span-2">Kendaraan Terlibat
+            <input type="text" id="reportKendaraan" placeholder="cth: Dump truk; Toyota Avanza; 1 sepeda motor">
+          </label>
+
+          <label class="span-2">Kronologi
+            <textarea id="reportKronologi" rows="3" placeholder="Ringkasan kejadian, arah laju kendaraan, dan dugaan penyebab..."></textarea>
+          </label>
+
+          <label>Penyebab Dominan
+            <input type="text" id="reportPenyebab" placeholder="cth: dugaan rem blong">
+          </label>
+          <label>Akurasi Lokasi
+            <input type="text" id="reportAkurasi" value="titik koordinat peta">
+          </label>
+
+          <label>Sumber / Akun Pelapor
+            <input type="text" id="reportSumber" placeholder="Nama atau akun media sosial">
+          </label>
+          <label>URL Sumber
+            <input type="url" id="reportSumberUrl" placeholder="https://...">
+          </label>
+
+          <label>Sumber Sosmed
+            <input type="text" id="reportSumberSosmed" placeholder="cth: Instagram Info Kyai">
+          </label>
+          <label>Status Verifikasi
+            <input type="text" id="reportStatusVerifikasi" value="dugaan (laporan warga)" readonly>
+          </label>
+        </div>
+
+        <div class="report-actions">
+          <button class="report-link wa" type="submit">Kirim via WhatsApp</button>
+          <button class="report-link ig" id="sendReportInstagram" type="button">Instagram Admin</button>
+          <button class="report-link email" id="sendReportEmail" type="button">Email Admin</button>
+        </div>
+
+        <div class="report-tools">
+          <button class="topbar-btn" id="copyReportTemplate" type="button">Salin Format Laporan</button>
+          <button class="topbar-btn secondary" id="resetReportForm" type="button">Kosongkan Form</button>
+        </div>
+
+        <pre class="report-template" id="reportTemplate"></pre>
+        <p class="report-status" id="reportStatus" role="status" aria-live="polite"></p>
+        <p class="report-privacy">
+          Jangan kirim data sensitif yang tidak diperlukan. Laporan warga tidak langsung tampil
+          di peta; admin akan memverifikasi dan menambahkannya secara manual.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+
+  <script src="data/kecelakaan_bandar_lampung_2026_web.js"></script>
+  <script src="data/batas_kecamatan_balam.js"></script>
+  <script src="data/konten_viral_2026.js"></script>
+  <script src="data/kontak_admin.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

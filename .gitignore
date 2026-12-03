@@ -1,0 +1,24 @@
+# Backup folders
+/backup_dynamic_*/
+/06_webgis/backup_*/
+
+# Local environment / secrets
+.env
+.env.*
+*.local.php
+config.local.php
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs and temporary files
+*.log
+*.tmp

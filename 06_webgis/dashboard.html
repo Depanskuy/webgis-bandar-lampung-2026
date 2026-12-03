@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard operator WebGIS kecelakaan lalu lintas Kota Bandar Lampung 2026.">
+  <link rel="icon" href="data:,">
+  <title>Dashboard Operator - WebGIS Laka Bandar Lampung 2026</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/neo-brutalist.css">
+</head>
+<body class="dashboard-body">
+  <div class="dash-app">
+    <header class="dash-header">
+      <div class="dash-brand">
+          <svg class="brand-mark" aria-hidden="true" role="img" focusable="false"><rect width="42" height="42" fill="#0a0a0a"/><text x="50%" y="50%" dominant-baseline="middle" fill="#ffd400" font-family="system-ui, sans-serif" font-weight="900" font-size="18" text-anchor="middle">WEB</text></svg>
+        <div>
+          <strong>Dashboard Operator</strong>
+          <span>WebGIS Laka Bandar Lampung 2026</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-dot" id="storageDot" aria-hidden="true"></span>
+        <span class="status-text" id="storageText">Memeriksa backend...</span>
+        <a class="btn btn-secondary" href="index.html">Peta Publik</a>
+        <button class="btn btn-secondary hidden" id="btnLogout" type="button">Keluar</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="dash-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Peta Pemilihan Titik</h2>
+            <p>Klik peta atau geser marker untuk mengambil koordinat.</p>
+          </div>
+          <button class="btn btn-secondary" id="btnLocateMe" type="button">Lokasi Saya</button>
+        </div>
+        <div id="pickerMap" role="application" aria-label="Peta pemilihan koordinat"></div>
+        <div class="coord-grid">
+          <label>Latitude
+            <input type="number" id="inpLat" step="0.000001" readonly>
+          </label>
+          <label>Longitude
+            <input type="number" id="inpLng" step="0.000001" readonly>
+          </label>
+        </div>
+        <p class="hint">Koordinat dipakai untuk marker peta publik. Pastikan titik berada di wilayah Kota Bandar Lampung.</p>
+      </section>
+
+      <section class="dash-panel">
+        <div class="panel-head">
+          <div>
+            <span class="form-kicker" id="formModeKicker">ENTRI BARU</span>
+            <h2 id="formTitle">Tambah Titik Kejadian</h2>
+          </div>
+          <button class="btn btn-secondary hidden" id="btnCancelEdit" type="button">Batal Edit</button>
+        </div>
+
+        <form id="pointForm" class="form-grid">
+          <input type="hidden" id="inpMode" value="create">
+          <input type="hidden" id="inpIdKasus" value="">
+
+          <label>Tanggal
+            <input type="date" id="inpTanggal" required>
+          </label>
+          <label>Waktu (WIB)
+            <input type="text" id="inpWaktu" placeholder="cth: 08:12">
+          </label>
+
+          <label class="span-2">Lokasi Jalan
+            <input type="text" id="inpLokasi" placeholder="cth: Jl. Pramuka (depan Sekolah Baitul Jannah)" required>
+          </label>
+
+          <label>Kecamatan
+            <select id="inpKecamatan" required></select>
+          </label>
+          <label>Kelurahan
+            <input type="text" id="inpKelurahan" placeholder="cth: Langkapura">
+          </label>
+
+          <label>Ruas Jalan
+            <input type="text" id="inpRuas" placeholder="cth: Jl. Pramuka">
+          </label>
+          <label>Titik Patokan
+            <input type="text" id="inpTitikPatokan" placeholder="cth: depan Sekolah Baitul Jannah">
+          </label>
+
+          <label>Jenis Kecelakaan
+            <select id="inpJenis" required>
+              <option value="Laka Roda Dua">Laka Roda Dua</option>
+              <option value="Laka Tunggal">Laka Tunggal</option>
+              <option value="Tabrakan Beruntun">Tabrakan Beruntun</option>
+              <option value="Insiden Kendaraan/Terbakar">Insiden Kendaraan/Terbakar</option>
+              <option value="Laka Perlintasan Rel">Laka Perlintasan Rel</option>
+              <option value="Insiden Kendaraan">Insiden Kendaraan</option>
+            </select>
+          </label>
+          <label>Keparahan
+            <select id="inpKeparahan" required>
+              <option value="Meninggal Dunia">Meninggal Dunia</option>
+              <option value="Luka Berat">Luka Berat</option>
+              <option value="Luka Ringan" selected>Luka Ringan</option>
+              <option value="Kerugian Materi">Kerugian Materi</option>
+            </select>
+          </label>
+
+          <label>Korban Meninggal
+            <input type="number" min="0" id="inpMd" value="0">
+          </label>
+          <label>Total Korban Luka
+            <input type="number" min="0" id="inpLuka" value="0" readonly>
+          </label>
+
+          <label>Luka Berat
+            <input type="number" min="0" id="inpLukaBerat" value="0">
+          </label>
+          <label>Luka Ringan
+            <input type="number" min="0" id="inpLukaRingan" value="0">
+          </label>
+
+          <label class="span-2">Kendaraan Terlibat
+            <input type="text" id="inpKendaraan" placeholder="cth: Dump truk; Toyota Avanza; 1 sepeda motor">
+          </label>
+
+          <label class="span-2">Kronologi
+            <textarea id="inpKronologi" rows="3" placeholder="Ringkasan kejadian, arah laju kendaraan, dan dugaan penyebab..."></textarea>
+          </label>
+
+          <label>Penyebab Dominan
+            <input type="text" id="inpPenyebab" placeholder="cth: dugaan rem blong">
+          </label>
+          <label>Status Verifikasi
+            <select id="inpStatus">
+              <option value="media">Sumber Media</option>
+              <option value="sosmed">Media Sosial (Sosmed)</option>
+              <option value="terverifikasi polisi">Terverifikasi Polisi</option>
+              <option value="dugaan">Dugaan / Laporan Warga</option>
+            </select>
+          </label>
+
+          <label>Sumber Berita
+            <input type="text" id="inpSumber" placeholder="cth: Tribun Lampung / Instagram">
+          </label>
+          <label>URL Sumber
+            <input type="url" id="inpSumberUrl" placeholder="https://...">
+          </label>
+
+          <label>Sumber Sosmed
+            <input type="text" id="inpSumberSosmed" placeholder="cth: Instagram Info Kyai">
+          </label>
+          <label>Akurasi Lokasi
+            <input type="text" id="inpAkurasi" value="titik koordinat peta">
+          </label>
+
+          <div class="form-actions span-2">
+            <button class="btn" id="btnSubmit" type="submit">Simpan Titik ke Peta</button>
+            <span class="hint" id="formHint">Data akan disimpan ke MySQL dan disinkronkan ke GeoJSON.</span>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <section class="dash-panel table-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Daftar Titik Kejadian</h2>
+          <p>Edit atau hapus titik langsung dari tabel.</p>
+        </div>
+        <div class="table-actions">
+          <input type="search" id="tableSearch" placeholder="Cari ID, jalan, kecamatan..." autocomplete="off">
+          <button class="btn btn-secondary" id="btnExportGeojson" type="button">Unduh GeoJSON</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><span id="dashStatTotal">0</span><small>Total Titik</small></div>
+        <div class="kpi-card"><span id="dashStatMd">0</span><small>Meninggal</small></div>
+        <div class="kpi-card"><span id="dashStatLuka">0</span><small>Luka-luka</small></div>
+        <div class="kpi-card"><span id="dashStatKec">0</span><small>Kecamatan</small></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="points-table">
+          <thead>
+            <tr>
+              <th>ID / Tanggal</th>
+              <th>Lokasi</th>
+              <th>Keparahan / Jenis</th>
+              <th>Korban</th>
+              <th>Koordinat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pointsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="auth-overlay hidden" id="authOverlay">
+    <div class="auth-card">
+      <h2>Login Operator</h2>
+      <p>Masuk untuk menambah, mengedit, atau menghapus titik kejadian.</p>
+      <form id="loginForm">
+        <label>Username
+          <input type="text" id="loginUser" value="admin" autocomplete="username" required>
+        </label>
+        <label>Kata Sandi
+          <input type="password" id="loginPass" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+        </label>
+        <p class="auth-error hidden" id="authError"></p>
+        <button class="btn" type="submit" style="width:100%;">Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data/kecelakaan_bandar_lampung_2026_web.js"></script>
+  <script src="data/batas_kecamatan_balam.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
