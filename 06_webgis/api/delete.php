@@ -42,6 +42,22 @@ if ($pdo === null) {
     }
 }
 
+if ($mysqlDeleted) {
+    $fileSaved = sync_geojson_from_mysql($pdo);
+    if ($fileSaved) {
+        json_response([
+            'status' => 'success',
+            'message' => 'Titik ' . $idKasus . ' berhasil dihapus dari MySQL.',
+            'sync' => ['mysql' => true, 'geojson' => true],
+        ]);
+    }
+    json_response([
+        'status' => 'warning',
+        'message' => 'Terhapus dari MySQL, tetapi sinkronisasi mirror GeoJSON/.js gagal. Periksa izin tulis folder data.',
+        'sync' => ['mysql' => true, 'geojson' => false],
+    ]);
+}
+
 $collection = read_geojson_collection();
 $before = count($collection['features']);
 $collection['features'] = array_values(array_filter(
@@ -51,23 +67,7 @@ $collection['features'] = array_values(array_filter(
 $removedFromFile = count($collection['features']) < $before;
 $fileSaved = write_geojson_collection($collection);
 
-if ($mysqlDeleted && $fileSaved) {
-    json_response([
-        'status' => 'success',
-        'message' => 'Titik ' . $idKasus . ' berhasil dihapus (MySQL + GeoJSON).',
-        'sync' => ['mysql' => true, 'geojson' => true],
-    ]);
-}
-
-if ($mysqlDeleted && !$fileSaved) {
-    json_response([
-        'status' => 'warning',
-        'message' => 'Terhapus dari MySQL, tetapi sinkron GeoJSON/.js gagal. Periksa izin tulis folder data.',
-        'sync' => ['mysql' => true, 'geojson' => false],
-    ]);
-}
-
-if (!$mysqlDeleted && $fileSaved && $removedFromFile) {
+if ($fileSaved && $removedFromFile) {
     json_response([
         'status' => 'warning',
         'message' => 'MySQL tidak aktif; titik hanya dihapus dari GeoJSON. ' . $mysqlMessage,

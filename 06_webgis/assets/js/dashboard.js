@@ -178,10 +178,10 @@
       }
 
       if (writeRequiresMysql && !mysqlAvailable) {
-        hint.textContent = "MySQL belum aktif. Penambahan/edit/hapus akan ditolak sampai MySQL dinyalakan.";
+        hint.textContent = "MySQL belum aktif. Nyalakan MySQL di Laragon agar dapat menambah/edit/hapus data." + (data.mysql_error ? " (" + data.mysql_error + ")" : "");
         hint.style.color = "#b45309";
       } else {
-        hint.textContent = "Data akan disimpan ke MySQL dan disinkronkan ke GeoJSON.";
+        hint.textContent = "Data akan disimpan langsung ke database MySQL.";
         hint.style.color = "";
       }
 

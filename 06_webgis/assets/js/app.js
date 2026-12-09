@@ -1080,7 +1080,8 @@
       if (json && Array.isArray(json.features) && json.source_engine) {
         return {
           data: json,
-          engine: json.source_engine === "mysql" ? "mysql" : "geojson"
+          engine: json.source_engine === "mysql" ? "mysql" : "geojson",
+          detail: json.mysql_error || ""
         };
       }
     } catch (error) {
@@ -1117,7 +1118,7 @@
 
     if (!allFeatures.length) {
       const apiAnswered = result.engine === "mysql" || result.engine === "geojson";
-      setEngineBadge(result.engine);
+      setEngineBadge(result.engine, result.detail);
       populateFilters();
       applyFilters();
       if (apiAnswered) {
@@ -1133,7 +1134,7 @@
       return false;
     }
 
-    setEngineBadge(result.engine);
+    setEngineBadge(result.engine, result.detail);
     populateFilters();
     applyFilters();
     return true;

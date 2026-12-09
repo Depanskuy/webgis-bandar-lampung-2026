@@ -7,11 +7,13 @@ start_webgis_session();
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
+    $pdo = getPDO();
     json_response([
         'authenticated' => !empty($_SESSION['webgis_admin']),
         'username' => $_SESSION['webgis_user'] ?? null,
         'csrf_token' => csrf_token(),
-        'mysql_available' => getPDO() !== null,
+        'mysql_available' => $pdo !== null,
+        'mysql_error' => $pdo === null ? getLastDbError() : null,
         'write_requires_mysql' => REQUIRE_MYSQL_FOR_WRITE,
     ]);
 }

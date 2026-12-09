@@ -42,20 +42,34 @@ if (!is_finite($lat) || !is_finite($lng) || !valid_coordinate($lat, $lng)) {
     json_response(['status' => 'error', 'message' => 'Koordinat tidak valid atau di luar wilayah Bandar Lampung.'], 400);
 }
 
-$collection = read_geojson_collection();
+$pdo = getPDO();
+if ($pdo === null && REQUIRE_MYSQL_FOR_WRITE) {
+    $detail = getLastDbError();
+    json_response([
+        'status' => 'error',
+        'message' => 'MySQL belum aktif. Nyalakan MySQL di Laragon sebelum menambah atau mengubah data.' . ($detail ? ' (' . $detail . ')' : ''),
+    ], 503);
+}
 
 if ($mode === 'update' && $idKasus === '') {
     json_response(['status' => 'error', 'message' => 'ID kasus wajib diisi untuk pembaruan.'], 400);
 }
 
 if ($idKasus === '') {
+    $collection = $pdo === null ? read_geojson_collection() : null;
     for ($i = 0; $i < 12; $i++) {
         $candidate = 'KCL-BLM-2026-' . strtoupper(bin2hex(random_bytes(3)));
         $exists = false;
-        foreach (($collection['features'] ?? []) as $feature) {
-            if (feature_id($feature) === $candidate) {
-                $exists = true;
-                break;
+        if ($pdo !== null) {
+            $checkId = $pdo->prepare('SELECT 1 FROM kecelakaan_lalin WHERE id_kasus = ? LIMIT 1');
+            $checkId->execute([$candidate]);
+            $exists = $checkId->fetchColumn() !== false;
+        } else {
+            foreach (($collection['features'] ?? []) as $feature) {
+                if (feature_id($feature) === $candidate) {
+                    $exists = true;
+                    break;
+                }
             }
         }
         if (!$exists) {
@@ -206,6 +220,26 @@ $newFeature = [
     'properties' => $record,
 ];
 
+if ($mysqlSaved) {
+    $fileSaved = sync_geojson_from_mysql($pdo);
+    if ($fileSaved) {
+        json_response([
+            'status' => 'success',
+            'message' => ($mode === 'update' ? 'Titik berhasil diperbarui di MySQL.' : 'Titik baru berhasil ditambahkan ke MySQL.'),
+            'feature' => $newFeature,
+            'sync' => ['mysql' => true, 'geojson' => true],
+        ]);
+    }
+
+    json_response([
+        'status' => 'warning',
+        'message' => 'Tersimpan di MySQL, tetapi sinkronisasi mirror GeoJSON/.js gagal. Periksa izin tulis folder data.',
+        'feature' => $newFeature,
+        'sync' => ['mysql' => true, 'geojson' => false],
+    ]);
+}
+
+$collection = $collection ?? read_geojson_collection();
 $updatedInFile = false;
 foreach ($collection['features'] as $index => $feature) {
     if (feature_id($feature) === $idKasus) {
@@ -220,25 +254,7 @@ if (!$updatedInFile) {
 
 $fileSaved = write_geojson_collection($collection);
 
-if ($mysqlSaved && $fileSaved) {
-    json_response([
-        'status' => 'success',
-        'message' => ($mode === 'update' ? 'Titik berhasil diperbarui' : 'Titik baru berhasil ditambahkan') . ' (MySQL + GeoJSON).',
-        'feature' => $newFeature,
-        'sync' => ['mysql' => true, 'geojson' => true],
-    ]);
-}
-
-if ($mysqlSaved && !$fileSaved) {
-    json_response([
-        'status' => 'warning',
-        'message' => 'Tersimpan di MySQL, tetapi sinkron GeoJSON/.js gagal. Periksa izin tulis folder data.',
-        'feature' => $newFeature,
-        'sync' => ['mysql' => true, 'geojson' => false],
-    ]);
-}
-
-if (!$mysqlSaved && $fileSaved) {
+if ($fileSaved) {
     json_response([
         'status' => 'warning',
         'message' => 'MySQL tidak aktif; data hanya tersimpan di GeoJSON. ' . $mysqlMessage,
