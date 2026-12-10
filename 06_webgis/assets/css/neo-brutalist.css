@@ -601,8 +601,8 @@ body.dashboard-body {
 }
 
 .auth-overlay {
-  background: rgba(11, 11, 11, 0.8);
-  backdrop-filter: blur(3px);
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .auth-card {

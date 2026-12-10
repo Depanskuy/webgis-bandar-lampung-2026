@@ -69,19 +69,28 @@ Buka `http://localhost:8000/06_webgis/`. Peta memakai fallback GeoJSON/JavaScrip
 
    Schema membuat database `db_webgis_balam` dan tabel `kecelakaan_lalin`.
 
-2. Sesuaikan koneksi. Default di `api/config.php`:
+2. Atur koneksi melalui file `.env` di root repositori (sejajar dengan `README.md`).
+   PHP memuat file ini langsung; Composer tidak diperlukan:
 
-   ```text
-   DB_HOST=127.0.0.1
-   DB_NAME=db_webgis_balam
-   DB_USER=root
-   DB_PASS=(kosong)
+   ```dotenv
+   WEBGIS_DB_HOST=127.0.0.1
+   WEBGIS_DB_PORT=3306
+   WEBGIS_DB_NAME=db_webgis_balam
+   WEBGIS_DB_USER=root
+   WEBGIS_DB_PASS=
+   WEBGIS_ADMIN_USER=admin
+   WEBGIS_ADMIN_PASS=ganti-dengan-password-kuat
    ```
 
-   Override tanpa mengubah file:
+   `.env` sudah diabaikan Git. Jika file tidak ada atau nilainya kosong, konfigurasi
+   memakai environment variable Windows atau nilai default di `api/config.php`.
+   Environment variable Windows memiliki prioritas lebih tinggi daripada `.env`.
+
+   Alternatif: atur environment variable di PowerShell sebelum menjalankan PHP:
 
    ```powershell
    $env:WEBGIS_DB_HOST="127.0.0.1"
+   $env:WEBGIS_DB_PORT="3306"
    $env:WEBGIS_DB_NAME="db_webgis_balam"
    $env:WEBGIS_DB_USER="root"
    $env:WEBGIS_DB_PASS="password-anda"
@@ -98,7 +107,24 @@ Buka `http://localhost:8000/06_webgis/`. Peta memakai fallback GeoJSON/JavaScrip
    Script melakukan upsert berdasarkan `id_kasus`. Script **tidak menghapus** baris MySQL
    yang tidak ada di GeoJSON. Untuk menghapus data, gunakan dashboard atau SQL.
 
-4. Buka dashboard dan login. Default:
+### Melihat Isi Tabel
+
+Di phpMyAdmin, pilih database `db_webgis_balam`, buka tabel `kecelakaan_lalin`, lalu pilih
+tab **Browse/Jelajahi**.
+
+Atau buka MySQL console dari Laragon dan jalankan:
+
+```sql
+USE db_webgis_balam;
+SHOW TABLES;
+SELECT * FROM kecelakaan_lalin LIMIT 20;
+SELECT COUNT(*) AS jumlah_baris FROM kecelakaan_lalin;
+```
+
+`LIMIT 20` menampilkan paling banyak 20 baris; hapus bagian itu untuk melihat semua data.
+
+4. Dashboard hanya untuk admin dan meminta login setiap kali dibuka. Pengunjung umum dapat
+   melihat peta di `index.html` tanpa login. Kredensial default:
 
    ```text
    Username: admin

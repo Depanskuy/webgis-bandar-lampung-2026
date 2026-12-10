@@ -6,35 +6,111 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    105.245574,
-                    -5.368548
+                    105.259595,
+                    -5.379462
                 ]
             },
             "properties": {
-                "id_kasus": "KCL-BLM-2026-9C4464",
-                "id_kejadian": "KCL-BLM-2026-9C4464",
-                "tanggal": "2026-12-03",
-                "waktu": "12:22",
-                "lokasi_jalan": "asdasd",
-                "kecamatan": "Tanjung Karang Timur",
-                "kelurahan": "2",
-                "ruas_jalan": "sada",
-                "titik_patokan": "sdas",
+                "id_kasus": "KCL-BLM-2026-649A96",
+                "id_kejadian": "KCL-BLM-2026-649A96",
+                "tanggal": "2026-12-10",
+                "waktu": "",
+                "lokasi_jalan": "jl. sultan agung",
+                "kecamatan": "Way Halim",
+                "kelurahan": "pelita",
+                "ruas_jalan": "sultan agung",
+                "titik_patokan": "rel",
+                "jenis_laka": "Laka Perlintasan Rel",
+                "jenis_laka_asli": "kereta",
+                "keparahan": "Meninggal Dunia",
+                "korban_md": 2,
+                "korban_luka": 0,
+                "meninggal": 2,
+                "luka_berat": 0,
+                "luka_ringan": 0,
+                "kendaraan": "mobil",
+                "kronologi": "senggol kereta",
+                "penyebab_dominan": "ga fokus",
+                "sumber_berita": "bapak bapak tukang tambal ban",
+                "sumber_url": "",
+                "sumber_sosmed": "",
+                "status_verifikasi": "dugaan",
+                "akurasi_lokasi": "titik koordinat peta",
+                "kategori": "lalin"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.24144,
+                    -5.373537
+                ]
+            },
+            "properties": {
+                "id_kasus": "KCL-BLM-2026-02F508",
+                "id_kejadian": "KCL-BLM-2026-02F508",
+                "tanggal": "2026-12-10",
+                "waktu": "09.01",
+                "lokasi_jalan": "jl. sultan agung",
+                "kecamatan": "Rajabasa",
+                "kelurahan": "gedong meneng",
+                "ruas_jalan": "sultan agung",
+                "titik_patokan": "depan umitra",
                 "jenis_laka": "Laka Roda Dua",
                 "jenis_laka_asli": "tunggal",
-                "keparahan": "Luka Berat",
+                "keparahan": "Luka Ringan",
+                "korban_md": 0,
+                "korban_luka": 4,
+                "meninggal": 0,
+                "luka_berat": 0,
+                "luka_ringan": 4,
+                "kendaraan": "2 motor",
+                "kronologi": "motor bersenggolan",
+                "penyebab_dominan": "kurang fokus",
+                "sumber_berita": "bapak bapak tukang tambal ban",
+                "sumber_url": "",
+                "sumber_sosmed": "",
+                "status_verifikasi": "dugaan",
+                "akurasi_lokasi": "titik koordinat peta",
+                "kategori": "lalin"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.270043,
+                    -5.408336
+                ]
+            },
+            "properties": {
+                "id_kasus": "KCL-BLM-2026-BB7FFA",
+                "id_kejadian": "KCL-BLM-2026-BB7FFA",
+                "tanggal": "2026-12-09",
+                "waktu": "00.00",
+                "lokasi_jalan": "Jl.Antasari",
+                "kecamatan": "Sukabumi",
+                "kelurahan": "Antasari",
+                "ruas_jalan": "Antasari",
+                "titik_patokan": "Setelah Flyover antasari",
+                "jenis_laka": "Insiden Kendaraan",
+                "jenis_laka_asli": "kerja",
+                "keparahan": "Kerugian Materi",
                 "korban_md": 1,
                 "korban_luka": 1,
                 "meninggal": 1,
-                "luka_berat": 0,
-                "luka_ringan": 1,
-                "kendaraan": "das",
-                "kronologi": "sdasd",
-                "penyebab_dominan": "wad",
-                "sumber_berita": "wdawd",
+                "luka_berat": 1,
+                "luka_ringan": 0,
+                "kendaraan": "Dhemas",
+                "kronologi": "Dhemas Menabrak ambulance",
+                "penyebab_dominan": "Dhemas mabok",
+                "sumber_berita": "bapak bapak tukang tambal ban",
                 "sumber_url": "",
-                "sumber_sosmed": "adwaa",
-                "status_verifikasi": "sosmed",
+                "sumber_sosmed": "",
+                "status_verifikasi": "dugaan",
                 "akurasi_lokasi": "titik koordinat peta",
                 "kategori": "lalin"
             }
@@ -72,6 +148,44 @@
                 "sumber_berita": "ejfb:OQWUFoi",
                 "sumber_url": "",
                 "sumber_sosmed": "",
+                "status_verifikasi": "sosmed",
+                "akurasi_lokasi": "titik koordinat peta",
+                "kategori": "lalin"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.245574,
+                    -5.368548
+                ]
+            },
+            "properties": {
+                "id_kasus": "KCL-BLM-2026-9C4464",
+                "id_kejadian": "KCL-BLM-2026-9C4464",
+                "tanggal": "2026-12-03",
+                "waktu": "12:22",
+                "lokasi_jalan": "asdasd",
+                "kecamatan": "Tanjung Karang Timur",
+                "kelurahan": "2",
+                "ruas_jalan": "sada",
+                "titik_patokan": "sdas",
+                "jenis_laka": "Laka Roda Dua",
+                "jenis_laka_asli": "tunggal",
+                "keparahan": "Luka Berat",
+                "korban_md": 1,
+                "korban_luka": 1,
+                "meninggal": 1,
+                "luka_berat": 0,
+                "luka_ringan": 1,
+                "kendaraan": "das",
+                "kronologi": "sdasd",
+                "penyebab_dominan": "wad",
+                "sumber_berita": "wdawd",
+                "sumber_url": "",
+                "sumber_sosmed": "adwaa",
                 "status_verifikasi": "sosmed",
                 "akurasi_lokasi": "titik koordinat peta",
                 "kategori": "lalin"
@@ -196,44 +310,6 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    105.239,
-                    -5.366
-                ]
-            },
-            "properties": {
-                "id_kasus": "KCL-BLM-2026-012",
-                "id_kejadian": "KCL-BLM-2026-012",
-                "tanggal": "2026-09-12",
-                "waktu": "01:00",
-                "lokasi_jalan": "Jl. ZA Pagar Alam, Rajabasa",
-                "kecamatan": "Rajabasa",
-                "kelurahan": "Rajabasa",
-                "ruas_jalan": "Jl. ZA Pagar Alam",
-                "titik_patokan": "depan Ruko Super Indo, Rajabasa",
-                "jenis_laka": "Tabrakan Beruntun",
-                "jenis_laka_asli": "beruntun",
-                "keparahan": "Luka Ringan",
-                "korban_md": 0,
-                "korban_luka": 2,
-                "meninggal": 0,
-                "luka_berat": 0,
-                "luka_ringan": 2,
-                "kendaraan": "Honda Brio; Honda Scoopy; Toyota Rush",
-                "kronologi": "Honda Brio menabrak Honda Scoopy dari belakang di depan Ruko Super Indo, lalu menabrak Toyota Rush sekitar 2 km kemudian di depan Kantor Ditjen Pemasyarakatan. Pengendara dan penumpang Scoopy terjatuh; dua korban luka ringan. Kerugian sekitar Rp20 juta; tidak ada korban jiwa.",
-                "penyebab_dominan": "kurang konsentrasi",
-                "sumber_berita": "Tribratanews Polda Lampung",
-                "sumber_url": "https://tribratanews.lampung.polri.go.id/detail-post/kecelakaan-libatkan-dua-polisi-di-bandar-lampung-propam-gerak-cepat-turun-tangan",
-                "sumber_sosmed": "",
-                "status_verifikasi": "terverifikasi polisi",
-                "akurasi_lokasi": "estimasi patokan",
-                "kategori": "lalin"
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
                     105.2578,
                     -5.4266
                 ]
@@ -261,6 +337,44 @@
                 "penyebab_dominan": "kurang konsentrasi",
                 "sumber_berita": "Tribratanews Polda Lampung / IDN Times Lampung",
                 "sumber_url": "https://lampung.idntimes.com/news/lampung/pemotor-tewas-tabrak-pembatas-jalan-bandar-lampung-00-5h6fh-rd63tn",
+                "sumber_sosmed": "",
+                "status_verifikasi": "terverifikasi polisi",
+                "akurasi_lokasi": "estimasi patokan",
+                "kategori": "lalin"
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.239,
+                    -5.366
+                ]
+            },
+            "properties": {
+                "id_kasus": "KCL-BLM-2026-012",
+                "id_kejadian": "KCL-BLM-2026-012",
+                "tanggal": "2026-09-12",
+                "waktu": "01:00",
+                "lokasi_jalan": "Jl. ZA Pagar Alam, Rajabasa",
+                "kecamatan": "Rajabasa",
+                "kelurahan": "Rajabasa",
+                "ruas_jalan": "Jl. ZA Pagar Alam",
+                "titik_patokan": "depan Ruko Super Indo, Rajabasa",
+                "jenis_laka": "Tabrakan Beruntun",
+                "jenis_laka_asli": "beruntun",
+                "keparahan": "Luka Ringan",
+                "korban_md": 0,
+                "korban_luka": 2,
+                "meninggal": 0,
+                "luka_berat": 0,
+                "luka_ringan": 2,
+                "kendaraan": "Honda Brio; Honda Scoopy; Toyota Rush",
+                "kronologi": "Honda Brio menabrak Honda Scoopy dari belakang di depan Ruko Super Indo, lalu menabrak Toyota Rush sekitar 2 km kemudian di depan Kantor Ditjen Pemasyarakatan. Pengendara dan penumpang Scoopy terjatuh; dua korban luka ringan. Kerugian sekitar Rp20 juta; tidak ada korban jiwa.",
+                "penyebab_dominan": "kurang konsentrasi",
+                "sumber_berita": "Tribratanews Polda Lampung",
+                "sumber_url": "https://tribratanews.lampung.polri.go.id/detail-post/kecelakaan-libatkan-dua-polisi-di-bandar-lampung-propam-gerak-cepat-turun-tangan",
                 "sumber_sosmed": "",
                 "status_verifikasi": "terverifikasi polisi",
                 "akurasi_lokasi": "estimasi patokan",

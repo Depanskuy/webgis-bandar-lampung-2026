@@ -161,9 +161,20 @@
     const hint = $("formHint");
 
     try {
+      const logoutResponse = await fetch("api/auth.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "logout" }),
+        cache: "no-store"
+      });
+      if (!logoutResponse.ok) throw new Error("HTTP " + logoutResponse.status);
+      const logoutData = await logoutResponse.json();
+      if (logoutData.status !== "success") throw new Error("Unable to clear existing admin session.");
+
       const response = await fetch("api/auth.php", { cache: "no-store" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const data = await response.json();
+      if (data.authenticated) throw new Error("Existing admin session is still active.");
 
       apiAvailable = true;
       mysqlAvailable = Boolean(data.mysql_available);
@@ -180,25 +191,27 @@
       if (writeRequiresMysql && !mysqlAvailable) {
         hint.textContent = "MySQL belum aktif. Nyalakan MySQL di Laragon agar dapat menambah/edit/hapus data." + (data.mysql_error ? " (" + data.mysql_error + ")" : "");
         hint.style.color = "#b45309";
+        hint.classList.remove("hidden");
       } else {
-        hint.textContent = "Data akan disimpan langsung ke database MySQL.";
+        hint.textContent = "";
         hint.style.color = "";
+        hint.classList.add("hidden");
       }
 
-      if (data.authenticated) {
-        $("authOverlay").classList.add("hidden");
-        $("btnLogout").classList.remove("hidden");
-      } else {
-        $("authOverlay").classList.remove("hidden");
-      }
+      $("authOverlay").classList.remove("hidden");
+      $("btnLogout").classList.add("hidden");
     } catch (error) {
       apiAvailable = false;
       mysqlAvailable = false;
       dot.className = "status-dot local";
       text.textContent = "Mode Preview Lokal (Non-PHP)";
-      hint.textContent = "Mode preview: data hanya tersimpan di localStorage browser, bukan MySQL/GeoJSON.";
+      hint.textContent = "Dashboard admin memerlukan server PHP. Peta publik tetap dapat dibuka tanpa login.";
       hint.style.color = "#b45309";
-      $("authOverlay").classList.add("hidden");
+      hint.classList.add("hidden");
+      $("authOverlay").classList.remove("hidden");
+      $("btnLogout").classList.add("hidden");
+      $("authError").textContent = "Tidak dapat memverifikasi sesi admin. Pastikan server PHP aktif.";
+      $("authError").classList.remove("hidden");
     }
   }
 

@@ -1,19 +1,36 @@
 <?php
 declare(strict_types=1);
 
+$envFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env';
+$envValues = [];
+if (is_file($envFile)) {
+    $parsedEnvValues = parse_ini_file($envFile, false, INI_SCANNER_RAW);
+    if ($parsedEnvValues === false) {
+        throw new RuntimeException('Unable to parse the project .env file.');
+    }
+    $envValues = $parsedEnvValues;
+}
+$GLOBALS['WEBGIS_ENV_VALUES'] = $envValues;
+
 function env_value(string $key, string $default): string
 {
     $value = getenv($key);
-    return $value === false || $value === '' ? $default : $value;
+    if ($value === false || $value === '') {
+        $value = $GLOBALS['WEBGIS_ENV_VALUES'][$key] ?? '';
+    }
+    return $value === '' ? $default : (string)$value;
 }
 
 function env_bool(string $key, bool $default): bool
 {
     $value = getenv($key);
     if ($value === false || $value === '') {
+        $value = $GLOBALS['WEBGIS_ENV_VALUES'][$key] ?? '';
+    }
+    if ($value === '') {
         return $default;
     }
-    return filter_var($value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $default;
+    return filter_var((string)$value, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? $default;
 }
 
 define('DB_HOST', env_value('WEBGIS_DB_HOST', '127.0.0.1'));

@@ -24,7 +24,7 @@
       </div>
       <div class="header-actions">
         <span class="status-dot" id="storageDot" aria-hidden="true"></span>
-        <span class="status-text" id="storageText">Memeriksa backend...</span>
+        <span class="status-text hidden" id="storageText">Memeriksa backend...</span>
         <a class="btn btn-secondary" href="index.html">Peta Publik</a>
         <button class="btn btn-secondary hidden" id="btnLogout" type="button">Keluar</button>
       </div>
@@ -158,7 +158,7 @@
 
           <div class="form-actions span-2">
             <button class="btn" id="btnSubmit" type="submit">Simpan Titik ke Peta</button>
-            <span class="hint" id="formHint">Data akan disimpan ke MySQL dan disinkronkan ke GeoJSON.</span>
+            <span class="hint hidden" id="formHint"></span>
           </div>
         </form>
       </section>
@@ -201,10 +201,12 @@
     </section>
   </div>
 
-  <div class="auth-overlay hidden" id="authOverlay">
+  <div class="auth-overlay" id="authOverlay">
+    <iframe class="auth-map-background" src="index.html" title="Peta publik" tabindex="-1" aria-hidden="true"></iframe>
+    <div class="auth-map-scrim" aria-hidden="true"></div>
     <div class="auth-card">
       <h2>Login Operator</h2>
-      <p>Masuk untuk menambah, mengedit, atau menghapus titik kejadian.</p>
+      <p>Dashboard khusus admin. Login diperlukan setiap kali masuk.</p>
       <form id="loginForm">
         <label>Username
           <input type="text" id="loginUser" value="admin" autocomplete="username" required>
@@ -215,6 +217,7 @@
         <p class="auth-error hidden" id="authError"></p>
         <button class="btn" type="submit" style="width:100%;">Masuk Dashboard</button>
       </form>
+      <p><a href="index.html">Kembali ke peta publik</a></p>
     </div>
   </div>
 

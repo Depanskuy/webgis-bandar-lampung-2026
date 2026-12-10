@@ -2,7 +2,7 @@
   "use strict";
 
   const SEVERITY_META = {
-    "Meninggal Dunia": { key: "md", color: "#DC2626", heat: 1.0 },
+    "Meninggal Dunia": { key: "md", color: "#7F1D1D", heat: 1.0 },
     "Luka Berat": { key: "lb", color: "#EA580C", heat: 0.76 },
     "Luka Ringan": { key: "lr", color: "#EAB308", heat: 0.52 },
     "Kerugian Materi": { key: "km", color: "#2563EB", heat: 0.28 }
@@ -396,7 +396,7 @@
         0.2: "#2563EB",
         0.45: "#EAB308",
         0.7: "#EA580C",
-        1.0: "#DC2626"
+        1.0: "#7F1D1D"
       }
     }).addTo(map);
   }

@@ -9,6 +9,7 @@
   --primary-2: #0d9488;
   --primary-soft: #ccfbf1;
   --danger: #dc2626;
+  --death-red: #7f1d1d;
   --orange: #ea580c;
   --yellow: #eab308;
   --blue: #2563eb;
@@ -813,7 +814,7 @@ body.report-open {
   box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
 }
 
-.dot.md { background: var(--danger); }
+.dot.md { background: var(--death-red); }
 .dot.lb { background: var(--orange); }
 .dot.lr { background: var(--yellow); }
 .dot.km { background: var(--blue); }
@@ -863,7 +864,7 @@ body.report-open {
 }
 
 .severity-marker.md {
-  background: var(--danger);
+  background: var(--death-red);
   animation: pulse-md 2.2s infinite;
 }
 
@@ -872,8 +873,8 @@ body.report-open {
 .severity-marker.km { background: var(--blue); }
 
 @keyframes pulse-md {
-  0%, 100% { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35), 0 0 0 0 rgba(220, 38, 38, 0.42); }
-  50% { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35), 0 0 0 7px rgba(220, 38, 38, 0); }
+  0%, 100% { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35), 0 0 0 0 rgba(127, 29, 29, 0.42); }
+  50% { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35), 0 0 0 7px rgba(127, 29, 29, 0); }
 }
 
 .viral-marker {
